@@ -4,4 +4,63 @@ substitutions:
 packages:
   board: !include boards/1gang.yaml
   network: !include network.yaml
-  toggler: !include toggler_1gang.yaml
+
+text_sensor:
+  - platform: mqtt_subscribe
+    id: lustro_r1
+    topic: lazienka-lustro/switch/r1/state
+  - platform: mqtt_subscribe
+    id: lustro_r2
+    topic: lazienka-lustro/switch/r2/state
+
+binary_sensor:
+  - id: button
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - if:
+          # any light on -> disable all
+          condition: &any_on
+            or:
+              - text_sensor.state: {id: lustro_r1, state: "ON"}
+              - text_sensor.state: {id: lustro_r2, state: "ON"}
+              - switch.is_on: r1
+          then:
+            - mqtt.publish:
+                topic: lazienka-lustro/switch/r1/command
+                payload: "OFF"
+            - mqtt.publish:
+                topic: lazienka-lustro/switch/r2/command
+                payload: "OFF"
+            - switch.turn_off: r1
+          # all dark -> enable just main
+          else:
+            - switch.turn_on: r1
+
+  # long press enables all lights
+  - id: delayed_button
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - mqtt.publish:
+          topic: lazienka-lustro/switch/r1/command
+          payload: "ON"
+      - mqtt.publish:
+          topic: lazienka-lustro/switch/r2/command
+          payload: "ON"
+      - switch.turn_on: r1
+
+switch:
+  # explicitly publish r1 endpoint to allow switching externally
+  - name: r1
+    platform: template
+    lambda: |-
+      return id(r1).state;
+    turn_on_action:
+      - switch.turn_on: r1
+    turn_off_action:
+      - switch.turn_off: r1

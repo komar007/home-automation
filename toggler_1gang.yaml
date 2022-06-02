@@ -1,0 +1,7 @@
+binary_sensor:
+  - platform: template
+    name: sw1
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - switch.toggle: r1

@@ -1,0 +1,39 @@
+# I/O of the 2-gang module, Sonoff Dual R3
+
+# board
+esphome:
+  name: $devname
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# inputs
+binary_sensor:
+  - &input
+    platform: gpio
+    pin: &pin
+      number: GPIO32
+      mode: INPUT_PULLUP
+      inverted: true
+    id: sw1
+    filters:
+      - delayed_off: 100ms
+  - <<: *input
+    pin:
+      <<: *pin
+      number: GPIO33
+    id: sw2
+
+# outputs
+switch:
+  - &relay
+    platform: gpio
+    id: r1
+    pin: GPIO27
+    restore_mode: restore_default_off
+
+  - <<: *relay
+    id: r2
+    pin: GPIO14

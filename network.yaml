@@ -1,0 +1,30 @@
+api:
+  reboot_timeout: 0s
+
+logger:
+
+captive_portal:
+
+ota:
+  password: ""
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_pw
+  ap:
+    ssid: "$devname Fallback Hotspot"
+    password: !secret fallback_pw
+
+mqtt:
+  discovery: true
+  broker: !secret mqtt_broker
+  keepalive: 5s
+  birth_message:
+    topic: availability/$devname
+    payload: 1
+  will_message:
+    topic: availability/$devname
+    payload: 0
+  shutdown_message:
+    topic: availability/$devname
+    payload: 0

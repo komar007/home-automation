@@ -1,0 +1,7 @@
+substitutions:
+  devname: salon-gora
+
+packages:
+  board: !include boards/2gang.yaml
+  network: !include network.yaml
+  toggler: !include toggler_2gang.yaml

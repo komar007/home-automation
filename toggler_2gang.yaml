@@ -1,13 +1,34 @@
 binary_sensor:
   - platform: template
-    name: sw1
+    id: _sw1
     lambda: |-
       return id(sw1).state;
     on_press:
       - switch.toggle: r1
   - platform: template
-    name: sw2
+    id: _sw2
     lambda: |-
       return id(sw2).state;
     on_press:
       - switch.toggle: r2
+
+switch:
+  # explicitly publish r1 endpoint to allow switching externally
+  - name: r1
+    platform: template
+    lambda: |-
+      return id(r1).state;
+    turn_on_action:
+      - switch.turn_on: r1
+    turn_off_action:
+      - switch.turn_off: r1
+
+  # explicitly publish r2 endpoint to allow switching externally
+  - name: r2
+    platform: template
+    lambda: |-
+      return id(r2).state;
+    turn_on_action:
+      - switch.turn_on: r2
+    turn_off_action:
+      - switch.turn_off: r2

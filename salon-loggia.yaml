@@ -1,0 +1,7 @@
+substitutions:
+  devname: salon-loggia
+
+packages:
+  board: !include boards/1gang.yaml
+  network: !include network.yaml
+  toggler: !include toggler_1gang.yaml

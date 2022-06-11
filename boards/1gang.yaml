@@ -22,4 +22,4 @@ switch:
   - platform: gpio
     pin: GPIO12
     id: r1
-    restore_mode: restore_default_off
+    restore_mode: ALWAYS_OFF

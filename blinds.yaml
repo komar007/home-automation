@@ -1,0 +1,41 @@
+cover:
+  - platform: current_based
+    name: blinds
+    id: blinds
+    max_duration: 10s
+
+    open_sensor: current_2
+    open_moving_current_threshold: 0.5
+    open_obstacle_current_threshold: 0.8
+    open_duration: 10s
+    open_action:
+      - switch.turn_on: r2
+
+    close_sensor: current_1
+    close_moving_current_threshold: 0.5
+    close_obstacle_current_threshold: 0.8
+    close_duration: 10s
+    close_action:
+      - switch.turn_on: r1
+
+    stop_action:
+      - switch.turn_off: r1
+      - switch.turn_off: r2
+
+    obstacle_rollback: 5%
+    start_sensing_delay: 1s
+
+binary_sensor:
+  - id: down
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - cover.close: blinds
+
+  - id: up
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    on_press:
+      - cover.open: blinds

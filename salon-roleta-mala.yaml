@@ -1,0 +1,8 @@
+substitutions:
+  devname: salon-roleta-mala
+
+packages:
+  board: !include boards/2gang.yaml
+  network: !include network.yaml
+  blinds: !include blinds.yaml
+  automation: !include blinds_automation.yaml

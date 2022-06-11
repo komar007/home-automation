@@ -1,0 +1,34 @@
+binary_sensor:
+  - id: delayed_down
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - mqtt.publish:
+          topic: salon-roleta-duza/cover/blinds/command
+          payload: "close"
+      - mqtt.publish:
+          topic: salon-roleta-mala/cover/blinds/command
+          payload: "close"
+      - mqtt.publish:
+          topic: pokoj-roleta/cover/blinds/command
+          payload: "close"
+
+  - id: delayed_up
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - mqtt.publish:
+          topic: salon-roleta-duza/cover/blinds/command
+          payload: "open"
+      - mqtt.publish:
+          topic: salon-roleta-mala/cover/blinds/command
+          payload: "open"
+      - mqtt.publish:
+          topic: pokoj-roleta/cover/blinds/command
+          payload: "open"

@@ -17,7 +17,10 @@ wifi:
 
 mqtt:
   discovery: true
+  discovery_object_id_generator: device_name
+  discovery_unique_id_generator: mac
   broker: !secret mqtt_broker
+  topic_prefix: home
   keepalive: 5s
   birth_message:
     topic: availability/$devname

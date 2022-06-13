@@ -1,5 +1,6 @@
 substitutions:
   devname: salon-roleta-mala
+  blinds_name: salon mala
 
 packages:
   board: !include boards/2gang.yaml

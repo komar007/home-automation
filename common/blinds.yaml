@@ -1,6 +1,6 @@
 cover:
   - platform: current_based
-    name: blinds
+    name: "${blinds_name}"
     id: blinds
     max_duration: 10s
 
@@ -9,18 +9,18 @@ cover:
     open_obstacle_current_threshold: 0.8
     open_duration: 10s
     open_action:
-      - switch.turn_on: r2
+      - output.turn_on: r2
 
     close_sensor: current_1
     close_moving_current_threshold: 0.5
     close_obstacle_current_threshold: 0.8
     close_duration: 10s
     close_action:
-      - switch.turn_on: r1
+      - output.turn_on: r1
 
     stop_action:
-      - switch.turn_off: r1
-      - switch.turn_off: r2
+      - output.turn_off: r1
+      - output.turn_off: r2
 
     obstacle_rollback: 5%
     start_sensing_delay: 1s

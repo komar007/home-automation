@@ -7,13 +7,13 @@ binary_sensor:
       delayed_on: 900ms
     on_press:
       - mqtt.publish:
-          topic: salon-roleta-duza/cover/blinds/command
+          topic: home/cover/salon_duza/command
           payload: "close"
       - mqtt.publish:
-          topic: salon-roleta-mala/cover/blinds/command
+          topic: home/cover/salon_mala/command
           payload: "close"
       - mqtt.publish:
-          topic: pokoj-roleta/cover/blinds/command
+          topic: home/cover/pokoj/command
           payload: "close"
 
   - id: delayed_up
@@ -24,11 +24,11 @@ binary_sensor:
       delayed_on: 900ms
     on_press:
       - mqtt.publish:
-          topic: salon-roleta-duza/cover/blinds/command
+          topic: home/cover/salon_duza/command
           payload: "open"
       - mqtt.publish:
-          topic: salon-roleta-mala/cover/blinds/command
+          topic: home/cover/salon_mala/command
           payload: "open"
       - mqtt.publish:
-          topic: pokoj-roleta/cover/blinds/command
+          topic: home/cover/pokoj/command
           payload: "open"

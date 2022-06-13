@@ -18,8 +18,7 @@ binary_sensor:
       - delayed_off: 100ms
 
 # outputs
-switch:
+output:
   - platform: gpio
     pin: GPIO12
     id: r1
-    restore_mode: ALWAYS_OFF

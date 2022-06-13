@@ -1,7 +1,11 @@
 substitutions:
   devname: salon-gora
+  l1_name: salon sekcja1
+  l2_name: salon sekcja2
 
 packages:
   board: !include boards/2gang.yaml
   network: !include common/network.yaml
-  toggler: !include common/toggler_2gang.yaml
+  toggler: !include common/light_toggler_2gang.yaml
+
+# FIXME: section switching logic based on one input

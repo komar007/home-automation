@@ -1,5 +1,6 @@
 substitutions:
   devname: pokoj-roleta
+  blinds_name: pokoj
 
 packages:
   board: !include boards/2gang.yaml

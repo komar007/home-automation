@@ -1,0 +1,44 @@
+binary_sensor:
+  - platform: template
+    id: _sw1
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - light.toggle: l1
+  - platform: template
+    id: _sw2
+    lambda: |-
+      return id(sw2).state;
+    on_press:
+      - light.toggle: l2
+
+light:
+  # explicitly publish l1 endpoint to allow switching externally
+  - name: "${l1_name}"
+    platform: binary
+    id: l1
+    output: r1
+    restore_mode: ALWAYS_OFF
+    on_turn_off:
+      - mqtt.publish:
+          topic: automation/light/${l1_name}/state
+          payload: "OFF"
+    on_turn_on:
+      - mqtt.publish:
+          topic: automation/light/${l1_name}/state
+          payload: "ON"
+
+  # explicitly publish l2 endpoint to allow switching externally
+  - name: "${l2_name}"
+    platform: binary
+    id: l2
+    output: r2
+    restore_mode: ALWAYS_OFF
+    on_turn_off:
+      - mqtt.publish:
+          topic: automation/light/${l2_name}/state
+          payload: "OFF"
+    on_turn_on:
+      - mqtt.publish:
+          topic: automation/light/${l2_name}/state
+          payload: "ON"

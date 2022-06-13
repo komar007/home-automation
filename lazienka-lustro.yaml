@@ -1,7 +1,9 @@
 substitutions:
   devname: lazienka-lustro
+  l1_name: lazienka prysznic
+  l2_name: lazienka lustro
 
 packages:
   board: !include boards/2gang.yaml
   network: !include common/network.yaml
-  toggler: !include common/toggler_2gang.yaml
+  toggler: !include common/light_toggler_2gang.yaml

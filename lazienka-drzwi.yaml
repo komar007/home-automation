@@ -8,10 +8,10 @@ packages:
 text_sensor:
   - platform: mqtt_subscribe
     id: lustro_r1
-    topic: lazienka-lustro/switch/r1/state
+    topic: automation/light/lazienka lustro/state
   - platform: mqtt_subscribe
     id: lustro_r2
-    topic: lazienka-lustro/switch/r2/state
+    topic: automation/light/lazienka prysznic/state
 
 binary_sensor:
   - id: button
@@ -25,18 +25,18 @@ binary_sensor:
             or:
               - text_sensor.state: {id: lustro_r1, state: "ON"}
               - text_sensor.state: {id: lustro_r2, state: "ON"}
-              - switch.is_on: r1
+              - light.is_on: l1
           then:
             - mqtt.publish:
-                topic: lazienka-lustro/switch/r1/command
-                payload: "OFF"
+                topic: home/light/lazienka_lustro/command
+                payload: '{"state": "OFF"}'
             - mqtt.publish:
-                topic: lazienka-lustro/switch/r2/command
-                payload: "OFF"
-            - switch.turn_off: r1
+                topic: home/light/lazienka_prysznic/command
+                payload: '{"state": "OFF"}'
+            - light.turn_off: l1
           # all dark -> enable just main
           else:
-            - switch.turn_on: r1
+            - light.turn_on: l1
 
   # long press enables all lights
   - id: delayed_button
@@ -47,20 +47,17 @@ binary_sensor:
       delayed_on: 900ms
     on_press:
       - mqtt.publish:
-          topic: lazienka-lustro/switch/r1/command
-          payload: "ON"
+          topic: home/light/lazienka_lustro/command
+          payload: '{"state": "ON"}'
       - mqtt.publish:
-          topic: lazienka-lustro/switch/r2/command
-          payload: "ON"
-      - switch.turn_on: r1
+          topic: home/light/lazienka_prysznic/command
+          payload: '{"state": "ON"}'
+      - light.turn_on: l1
 
-switch:
+light:
   # explicitly publish r1 endpoint to allow switching externally
-  - name: r1
-    platform: template
-    lambda: |-
-      return id(r1).state;
-    turn_on_action:
-      - switch.turn_on: r1
-    turn_off_action:
-      - switch.turn_off: r1
+  - name: lazienka
+    platform: binary
+    id: l1
+    output: r1
+    restore_mode: ALWAYS_OFF

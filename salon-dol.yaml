@@ -1,0 +1,11 @@
+substitutions:
+  devname: salon-dol
+  l1_name: salon dummy1
+  l2_name: salon dummy2
+
+packages:
+  board: !include boards/2gang.yaml
+  network: !include common/network.yaml
+  toggler: !include common/light_toggler_2gang.yaml
+
+# FIXME: relays unused, add logic to switch remote light based on inputs

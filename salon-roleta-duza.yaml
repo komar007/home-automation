@@ -3,6 +3,6 @@ substitutions:
 
 packages:
   board: !include boards/2gang.yaml
-  network: !include network.yaml
-  blinds: !include blinds.yaml
-  automation: !include blinds_automation.yaml
+  network: !include common/network.yaml
+  blinds: !include common/blinds.yaml
+  automation: !include common/blinds_automation.yaml

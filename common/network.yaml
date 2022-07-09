@@ -2,6 +2,7 @@ api:
   reboot_timeout: 0s
 
 logger:
+  level: INFO
 
 captive_portal:
 

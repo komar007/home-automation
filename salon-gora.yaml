@@ -1,11 +1,94 @@
 substitutions:
   devname: salon-gora
-  l1_name: salon sekcja1
-  l2_name: salon sekcja2
 
 packages:
   board: !include boards/2gang.yaml
   network: !include common/network.yaml
-  toggler: !include common/light_toggler_2gang.yaml
 
-# FIXME: section switching logic based on one input
+globals:
+  - id: cnt
+    type: int
+    restore_value: no
+    initial_value: '0'
+
+binary_sensor:
+  # top button
+  - id: button1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - if:
+          condition:
+            or:
+              - light.is_on: l1
+              - light.is_on: l2
+          then:
+            - light.turn_off: l1
+            - light.turn_off: l2
+          else:
+            - if:
+                condition:
+                  lambda: 'return id(cnt) % 2 == 0;'
+                then:
+                  - light.turn_on: l1
+                else:
+                  - light.turn_on: l2
+            - globals.set:
+                id: cnt
+                value: !lambda |-
+                  return id(cnt) + 1;
+
+  # top button (long press) enables both sections
+  - id: delayed_button
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - light.turn_on: l1
+      - light.turn_on: l2
+
+  # bottom button
+  - id: button2
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    on_press:
+      - mqtt.publish:
+          topic: home/light/korytarz/command
+          payload: '{"state": "TOGGLE"}'
+
+
+light:
+  # explicitly publish l1 endpoint to allow switching externally
+  - name: salon sekcja1
+    platform: binary
+    id: l1
+    output: r1
+    restore_mode: ALWAYS_OFF
+    # simplified, non-json state for ease of automation elsewhere
+    on_turn_off:
+      - mqtt.publish:
+          topic: automation/light/salon sekcja1/state
+          payload: "OFF"
+    on_turn_on:
+      - mqtt.publish:
+          topic: automation/light/salon sekcja1/state
+          payload: "ON"
+  # explicitly publish l2 endpoint to allow switching externally
+  - name: salon sekcja2
+    platform: binary
+    id: l2
+    output: r2
+    restore_mode: ALWAYS_OFF
+    # simplified, non-json state for ease of automation elsewhere
+    on_turn_off:
+      - mqtt.publish:
+          topic: automation/light/salon sekcja2/state
+          payload: "OFF"
+    on_turn_on:
+      - mqtt.publish:
+          topic: automation/light/salon sekcja2/state
+          payload: "ON"

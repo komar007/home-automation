@@ -1,0 +1,67 @@
+substitutions:
+  devname: wyspa
+  l1_name: wyspa sekcja1
+  l2_name: wyspa sekcja2
+
+packages:
+  board: !include boards/2gang.yaml
+  network: !include common/network.yaml
+  toggler: !include common/light_toggler_2gang.yaml
+
+esp32_ble_tracker:
+
+sensor:
+  - platform: pvvx_mithermometer
+    mac_address: "A4:C1:38:BB:91:D5"
+    temperature:
+      name: "mi_temperature_piano"
+    humidity:
+      name: "mi_humidity_piano"
+    battery_level:
+      name: "mi_batt_level_piano"
+    battery_voltage:
+      name: "mi_batt_voltage_piano"
+
+  - platform: pvvx_mithermometer
+    mac_address: "A4:C1:38:9A:42:CC"
+    temperature:
+      name: "mi_temperature_kuchnia"
+    humidity:
+      name: "mi_humidity_kuchnia"
+    battery_level:
+      name: "mi_batt_level_kuchnia"
+    battery_voltage:
+      name: "mi_batt_voltage_kuchnia"
+
+  - platform: pvvx_mithermometer
+    mac_address: "A4:C1:38:33:E3:D6"
+    temperature:
+      name: "mi_temperature_pokoj"
+    humidity:
+      name: "mi_humidity_pokoj"
+    battery_level:
+      name: "mi_batt_level_pokoj"
+    battery_voltage:
+      name: "mi_batt_voltage_pokoj"
+
+  - platform: pvvx_mithermometer
+    mac_address: "A4:C1:38:29:2D:39"
+    temperature:
+      name: "mi_temperature_lazienka"
+    humidity:
+      name: "mi_humidity_lazienka"
+    battery_level:
+      name: "mi_batt_level_lazienka"
+    battery_voltage:
+      name: "mi_batt_voltage_lazienka"
+
+  - platform: xiaomi_hhccjcy01
+    mac_address: 'C4:7C:8D:6C:9D:EB'
+    temperature:
+      name: "Fikus temperatura"
+    moisture:
+      name: "Fikus wilgotnosc"
+    illuminance:
+      name: "Fikus swiatlo"
+    conductivity:
+      name: "Fikus przewodnosc"

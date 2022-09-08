@@ -18,7 +18,9 @@ light:
       - mqtt.publish:
           topic: automation/light/${l1_name}/state
           payload: "OFF"
+          retain: true
     on_turn_on:
       - mqtt.publish:
           topic: automation/light/${l1_name}/state
           payload: "ON"
+          retain: true

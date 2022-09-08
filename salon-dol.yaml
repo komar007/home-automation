@@ -1,11 +1,64 @@
 substitutions:
   devname: salon-dol
-  l1_name: salon dummy1
-  l2_name: salon dummy2
 
 packages:
   board: !include boards/2gang.yaml
   network: !include common/network.yaml
-  toggler: !include common/light_toggler_2gang.yaml
 
-# FIXME: relays unused, add logic to switch remote light based on inputs
+text_sensor:
+  - platform: mqtt_subscribe
+    id: wyspa_r1
+    topic: automation/light/wyspa sekcja1/state
+  - platform: mqtt_subscribe
+    id: wyspa_r2
+    topic: automation/light/wyspa sekcja2/state
+
+binary_sensor:
+  # left button
+  - id: button1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - mqtt.publish:
+          topic: home/light/kuchnia/command
+          payload: '{"state": "TOGGLE"}'
+  # right button
+  - id: button2
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    on_press:
+      - if:
+          # any light on -> disable all
+          condition:
+            or:
+              - text_sensor.state: {id: wyspa_r1, state: "ON"}
+              - text_sensor.state: {id: wyspa_r2, state: "ON"}
+          then:
+            - mqtt.publish:
+                topic: home/light/wyspa_sekcja1/command
+                payload: '{"state": "OFF"}'
+            - mqtt.publish:
+                topic: home/light/wyspa_sekcja2/command
+                payload: '{"state": "OFF"}'
+          # all dark -> enable just main
+          else:
+            - mqtt.publish:
+                topic: home/light/wyspa_sekcja1/command
+                payload: '{"state": "ON"}'
+
+  # long press enables all lights
+  - id: delayed_button2
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - mqtt.publish:
+          topic: home/light/wyspa_sekcja1/command
+          payload: '{"state": "ON"}'
+      - mqtt.publish:
+          topic: home/light/wyspa_sekcja2/command
+          payload: '{"state": "ON"}'

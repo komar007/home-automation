@@ -1,0 +1,11 @@
+substitutions:
+  devname: ekran
+  blinds_name: ekran
+  blinds_up_time: 53.5s
+  blinds_down_time: 53.5s
+
+packages:
+  board: !include boards/2gang.yaml
+  board_mixin: !include boards/current_sensor_mixin.yaml
+  network: !include common/network.yaml
+  blinds: !include common/blinds.yaml

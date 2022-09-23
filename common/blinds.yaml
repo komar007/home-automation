@@ -2,20 +2,23 @@ cover:
   - platform: current_based
     name: "${blinds_name}"
     id: blinds
-    max_duration: 10s
 
     open_sensor: current_2
-    open_moving_current_threshold: 0.5
+    open_moving_current_threshold: 0.1
     open_obstacle_current_threshold: 0.8
-    open_duration: 10s
+    open_duration: "${blinds_up_time}"
     open_action:
+      - output.turn_off: r1
+      - delay: 0.2s
       - output.turn_on: r2
 
     close_sensor: current_1
-    close_moving_current_threshold: 0.5
+    close_moving_current_threshold: 0.1
     close_obstacle_current_threshold: 0.8
-    close_duration: 10s
+    close_duration: "${blinds_down_time}"
     close_action:
+      - output.turn_off: r2
+      - delay: 0.2s
       - output.turn_on: r1
 
     stop_action:
@@ -23,7 +26,8 @@ cover:
       - output.turn_off: r2
 
     obstacle_rollback: 5%
-    start_sensing_delay: 1s
+    start_sensing_delay: 1.2s
+    malfunction_detection: false
 
 binary_sensor:
   - id: down
@@ -31,11 +35,24 @@ binary_sensor:
     lambda: |-
       return id(sw1).state;
     on_press:
-      - cover.close: blinds
+      - if:
+          condition:
+            lambda: &is_idle |-
+              return id(blinds).current_operation == CoverOperation::COVER_OPERATION_IDLE;
+          then:
+            - cover.close: blinds
+          else:
+            - cover.stop: blinds
 
   - id: up
     platform: template
     lambda: |-
       return id(sw2).state;
     on_press:
-      - cover.open: blinds
+      - if:
+          condition:
+            lambda: *is_idle
+          then:
+            - cover.open: blinds
+          else:
+            - cover.stop: blinds

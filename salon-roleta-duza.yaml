@@ -1,6 +1,8 @@
 substitutions:
   devname: salon-roleta-duza
   blinds_name: salon duza
+  blinds_up_time: 26s
+  blinds_down_time: 25s
 
 packages:
   board: !include boards/2gang.yaml

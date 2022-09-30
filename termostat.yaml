@@ -1,0 +1,50 @@
+substitutions:
+  devname: termostat
+  l1_name: termostat
+
+packages:
+  board: !include boards/4gang.yaml
+  network: !include common/network.yaml
+
+sensor:
+  - platform: mqtt_subscribe
+    id: temp_lazienka
+    topic: home/sensor/mi_temperature_lazienka/state
+  - platform: mqtt_subscribe
+    id: temp_pokoj
+    topic: home/sensor/mi_temperature_pokoj/state
+  - platform: mqtt_subscribe
+    id: temp_salon
+    topic: home/sensor/mi_temperature_kuchnia/state
+
+climate:
+  - &thermostat
+    platform: thermostat
+    name: "termostat lazienka"
+    sensor: temp_lazienka
+    default_target_temperature_low: 21.7 °C
+    min_heating_off_time: 30s
+    min_heating_run_time: 30s
+    min_idle_time: 30s
+    heat_deadband: 0.1
+    heat_overrun: 0
+    heat_action:
+      - output.turn_on: r1
+    idle_action:
+      - output.turn_off: r1
+  - <<: *thermostat
+    name: "termostat pokoj"
+    sensor: temp_pokoj
+    heat_action:
+      - output.turn_on: r2
+    idle_action:
+      - output.turn_off: r2
+  - <<: *thermostat
+    name: "termostat salon"
+    sensor: temp_salon
+    heat_action:
+      - output.turn_on: r3
+      - output.turn_on: r4
+    idle_action:
+      - output.turn_off: r3
+      - output.turn_off: r4

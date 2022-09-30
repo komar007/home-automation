@@ -11,6 +11,15 @@ globals:
     restore_value: no
     initial_value: '0'
 
+text_sensor:
+  - platform: mqtt_subscribe
+    id: all_lights_off
+    topic: automation/light/all_off
+    on_value:
+      then:
+        - light.turn_off: l1
+        - light.turn_off: l2
+
 binary_sensor:
   # top button
   - id: button1
@@ -59,6 +68,17 @@ binary_sensor:
       - mqtt.publish:
           topic: home/light/korytarz/command
           payload: '{"state": "TOGGLE"}'
+  # bottom burron long press disables all lights
+  - id: delayed_button2
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - mqtt.publish:
+          topic: automation/light/all_off
+          payload: '1' # whatever...
 
 
 light:

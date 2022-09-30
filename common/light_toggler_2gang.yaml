@@ -12,6 +12,14 @@ binary_sensor:
     on_press:
       - light.toggle: l2
 
+text_sensor:
+  - platform: mqtt_subscribe
+    id: all_lights_off
+    topic: automation/light/all_off
+    on_value:
+      then:
+        - light.turn_off: l1
+
 light:
   # explicitly publish l1 endpoint to allow switching externally
   - name: "${l1_name}"

@@ -6,3 +6,16 @@ packages:
   board: !include boards/1gang.yaml
   network: !include common/network.yaml
   toggler: !include common/light_toggler_1gang.yaml
+
+binary_sensor:
+  # long press disables all lights
+  - id: delayed_button1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      - mqtt.publish:
+          topic: automation/light/all_off
+          payload: '1' # whatever...

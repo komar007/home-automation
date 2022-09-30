@@ -12,6 +12,12 @@ text_sensor:
   - platform: mqtt_subscribe
     id: lustro_r2
     topic: automation/light/lazienka prysznic/state
+  - platform: mqtt_subscribe
+    id: all_lights_off
+    topic: automation/light/all_off
+    on_value:
+      then:
+        - light.turn_off: l1
 
 binary_sensor:
   - id: button

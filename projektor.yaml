@@ -1,0 +1,21 @@
+substitutions:
+  devname: projektor
+
+packages:
+  board: !include boards/s26.yaml
+  network: !include common/network.yaml
+
+binary_sensor:
+  - id: _sw1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - switch.toggle: projektor
+
+switch:
+  - name: projektor
+    id: projektor
+    platform: output
+    output: r1
+    restore_mode: ALWAYS_OFF

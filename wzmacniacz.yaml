@@ -1,5 +1,5 @@
 substitutions:
-  devname: projektor
+  devname: wzmacniacz
 
 packages:
   board: !include boards/s26.yaml
@@ -11,11 +11,11 @@ binary_sensor:
     lambda: |-
       return id(sw1).state;
     on_press:
-      - switch.toggle: projektor
+      - switch.toggle: wzmacniacz
 
 switch:
-  - name: projektor
-    id: projektor
+  - name: wzmacniacz
+    id: wzmacniacz
     platform: output
     output: r1
     restore_mode: ALWAYS_OFF

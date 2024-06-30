@@ -22,7 +22,9 @@ climate:
     platform: thermostat
     name: "termostat lazienka"
     sensor: temp_lazienka
-    default_target_temperature_low: 21.7 °C
+    preset:
+    -  name: default new preset
+       default_target_temperature_low: 21.6 °C
     min_heating_off_time: 30s
     min_heating_run_time: 30s
     min_idle_time: 30s

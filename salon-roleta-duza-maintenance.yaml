@@ -1,0 +1,5 @@
+substitutions:
+  devname: salon-roleta-duza
+
+packages:
+  blinds: !include common/blinds_simple.yaml

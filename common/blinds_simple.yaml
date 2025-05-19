@@ -1,0 +1,21 @@
+binary_sensor:
+  - id: _sw1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - output.turn_on: r1
+    on_release:
+      - output.turn_off: r1
+  - id: _sw2
+    platform: template
+    lambda: |-
+      return id(sw2).state;
+    on_press:
+      - output.turn_on: r2
+    on_release:
+      - output.turn_off: r2
+
+packages:
+  board: !include ../boards/2gang.yaml
+  network: !include network.yaml

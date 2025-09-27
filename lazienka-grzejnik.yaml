@@ -1,0 +1,52 @@
+substitutions:
+  devname: lazienka-grzejnik
+
+packages:
+  board: !include boards/s26.yaml
+  network: !include common/network.yaml
+
+binary_sensor:
+  - id: _sw1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    on_press:
+      - script.execute: heating_timer
+  - id: delayed_sw1
+    platform: template
+    lambda: |-
+      return id(sw1).state;
+    filters:
+      delayed_on: 900ms
+    on_press:
+      then:
+        - script.execute: heating_off
+
+switch:
+  - name: grzejnik
+    id: grzejnik
+    platform: output
+    output: r1
+    restore_mode: ALWAYS_OFF
+  - id: _status
+    platform: output
+    output: status
+    restore_mode: ALWAYS_ON
+
+script:
+  - id: heating_timer
+    mode: restart
+    then:
+      - script.execute: heating_on
+      - delay: 30min
+      - script.execute: heating_off
+  - id: heating_on
+    mode: restart
+    then:
+      - switch.turn_on: grzejnik
+      - switch.turn_off: _status
+  - id: heating_off
+    mode: restart
+    then:
+      - switch.turn_off: grzejnik
+      - switch.turn_on: _status

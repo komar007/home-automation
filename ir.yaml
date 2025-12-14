@@ -51,6 +51,23 @@ script:
       - remote_transmitter.transmit_nec:
           address: 0x3412
           command: 0xf807
+  - id: amp_up # press up arrow button on r/c and delay
+    mode: queued
+    then:
+      - remote_transmitter.transmit_nec:
+          address: 0x3412
+          command: 0xfd02
+      - delay: 40ms
+  - id: amp_vol_zero
+    mode: queued
+    then:
+      - remote_transmitter.transmit_nec:
+          address: 0x3412
+          command: 0xf906
+          repeat:
+            times: 30
+            wait_time: 40ms
+      - delay: 0.1s
 
 button:
   - platform: template
@@ -108,6 +125,30 @@ button:
       - script.execute: amp_right
       - script.wait: amp_right
       - script.execute: amp_exit
+
+  - platform: template
+    name: "amp volume 10"
+    icon: mdi:volume-low
+    on_press:
+      - script.execute: amp_vol_zero
+      - script.wait: amp_vol_zero
+      - repeat:
+          count: 10
+          then:
+            - script.execute: amp_up
+            - script.wait: amp_up
+
+  - platform: template
+    name: "amp volume 25"
+    icon: mdi:volume-high
+    on_press:
+      - script.execute: amp_vol_zero
+      - script.wait: amp_vol_zero
+      - repeat:
+          count: 25
+          then:
+            - script.execute: amp_up
+            - script.wait: amp_up
 
 switch:
   - platform: template
